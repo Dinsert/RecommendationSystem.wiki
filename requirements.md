@@ -16,4 +16,4 @@
 - **NFR-003**: Система должна быть готова к продакшену (информация о сервисе, форматирование кода).
 
 ## Диаграмма вариантов использования
-![Use Case Diagram](use_case_diagram.png)
+![use_case_diagram](https://github.com/user-attachments/assets/cbcbf47a-bfe1-4a74-889a-b6c1ccd240f9)

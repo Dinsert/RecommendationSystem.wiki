@@ -12,7 +12,7 @@
 - **Инструменты**: Maven, GitHub, Telegram Bot API
 
 ## Ссылки
-- [Требования](requirements.md)
+- [Требования](https://github.com/Dinsert/RecommendationSystem/wiki/requirements)
 - [Архитектура](architecture.md)
 - [API-документация](api.md)
 - [Инструкция по развертыванию](deployment.md)

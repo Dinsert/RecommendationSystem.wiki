@@ -13,6 +13,7 @@
 
 ## Ссылки
 - [Требования](https://github.com/Dinsert/RecommendationSystem/wiki/Requirements)
-- [Архитектура](architecture.md)
+- [Архитектура](https://github.com/Dinsert/RecommendationSystem/wiki/Architecture)
+- [Отслеживание требований](https://github.com/Dinsert/RecommendationSystem/wiki/Requirements_tracking)
 - [API-документация](api.md)
 - [Инструкция по развертыванию](deployment.md)

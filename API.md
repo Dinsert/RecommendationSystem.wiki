@@ -7,36 +7,41 @@ info:
   title: Recommendation System API
   version: 1.0.0
 paths:
-  /recommend/{userId}:
-    get:
-      summary: Получить рекомендации для пользователя
-      parameters:
-        - name: userId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Успешный ответ
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  userId:
-                    type: string
-                  recommendations:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        name:
-                          type: string
-                        text:
-                          type: string
-        '404':
-          description: Пользователь не найден
+  /recommendation/{userId}:
+  get:
+    summary: Получить рекомендации для пользователя
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    responses:
+      '200':
+        description: Успешный ответ
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                  format: uuid
+                recommendations:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      text:
+                        type: string
+      '404':
+        description: Пользователь не найден
   /rule/stats:
     get:
       summary: Получить статистику срабатываний правил
@@ -78,4 +83,111 @@ paths:
                     type: string
                   version:
                     type: string
+/rule/createRule:
+  post:
+    summary: Создать новое динамическое правило
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              product_name:
+                type: string
+              product_id:
+                type: string
+              product_text:
+                type: string
+              rule:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    query:
+                      type: string
+                    arguments:
+                      type: array
+                      items:
+                        type: string
+                    negate:
+                      type: boolean
+    responses:
+      '200':
+        description: Правило успешно создано
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                product_name:
+                  type: string
+                product_id:
+                  type: string
+                product_text:
+                  type: string
+                rule:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      query:
+                        type: string
+                      arguments:
+                        type: array
+                        items:
+                          type: string
+                      negate:
+                        type: boolean
+/rule/getAllRules:
+  get:
+    summary: Получить список всех динамических правил
+    responses:
+      '200':
+        description: Успешный ответ
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      product_name:
+                        type: string
+                      product_id:
+                        type: string
+                      product_text:
+                        type: string
+                      rule:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            query:
+                              type: string
+                            arguments:
+                              type: array
+                              items:
+                                type: string
+                            negate:
+                              type: boolean
+/rule/deleteRule/{id}:
+  delete:
+    summary: Удалить динамическое правило
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '204':
+        description: Правило успешно удалено
 ```

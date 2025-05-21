@@ -1,5 +1,17 @@
 # Архитектура
 
+## Архитектура приложения
+
+### Компоненты
+- **RecommendationBot**: Обрабатывает команды Telegram и отправляет рекомендации.
+- **RecommendationService**: Логика формирования рекомендаций, включая статические и динамические правила.
+- **RecommendationsRepository**: Интерфейс для работы с базами данных (PostgreSQL и H2).
+
+### Взаимодействия
+- Бот получает команду `/recommend` и передаёт её в RecommendationService.
+- RecommendationService запрашивает данные пользователя и транзакции через RecommendationsRepository.
+- После применения правил формируется список рекомендаций, который возвращается пользователю.
+
 ## Диаграмма компонентов
 ![components_diagram](https://github.com/user-attachments/assets/0246d3bc-492b-4d04-8ce7-2f7a05ba819f)
 

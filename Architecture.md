@@ -18,9 +18,10 @@
 ## Диаграмма деятельности
 ![activity_diagram](https://github.com/user-attachments/assets/00776bd6-74d3-4461-b77e-2a7d925dc107)
 
-### Диаграмма деятельности
-Алгоритм выдачи рекомендаций:
-1. Получение всех динамических правил из базы данных (PostgreSQL).
-2. Проверка динамических правил через `DynamicRuleSet`.
-3. Проверка статических правил, реализованных в коде (`Invest500RuleImpl`, `TopSavingRuleImpl`, `UsualCreditRuleImpl`).
-4. Формирование списка рекомендаций.
+### Текстовое описание
+Алгоритм выдачи рекомендаций включает следующие шаги:
+1. `RecommendationService` получает идентификатор пользователя.
+2. Динамические правила загружаются из PostgreSQL через `DynamicRuleRepository`.
+3. Для каждого правила вызывается `DynamicRuleSet.checkRuleForUser`, который проверяет выполнение всех условий.
+4. Параллельно проверяются статические правила через реализации `RecommendationRuleSet` (`Invest500RuleImpl`, `TopSavingRuleImpl`, `UsualCreditRuleImpl`).
+5. Все подходящие рекомендации собираются в список и возвращаются в формате `RecommendationResponse`.

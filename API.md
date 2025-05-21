@@ -1,4 +1,4 @@
-# Документация REST API в формате OpenAPI (Swagger)
+# API-документация
 
 ```yaml
 

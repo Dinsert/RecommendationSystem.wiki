@@ -28,22 +28,24 @@ java -jar target/recommendation-system-1.0.0.jar
 ## Переменные среды
 Для подключения к PostgreSQL задайте следующие переменные:
 
-- `SPRING_POSTGRES_DATASOURCE_URL`: URL базы данных (например, `jdbc:postgresql://localhost:5432/rules_db`)
-- `SPRING_POSTGRES_DATASOURCE_USERNAME`: Имя пользователя (например, `username`)
-- `SPRING_POSTGRES_DATASOURCE_PASSWORD`: Пароль (например, `password`)
+- `SPRING_SECOND_DATASOURCE_URL`: URL базы данных (например, `jdbc:postgresql://localhost:5432/rules_db`)
+- `SPRING_SECOND_DATASOURCE_USERNAME`: Имя пользователя (например, `username`)
+- `SPRING_SECOND_DATASOURCE_PASSWORD`: Пароль (например, `password`)
+- `SPRING_LIQUIBASE_URL`: URL для Liquibase (например, `jdbc:postgresql://localhost:5432/rules_db`)
+- `SPRING_LIQUIBASE_USER`: Имя пользователя для Liquibase (например, `username`)
+- `SPRING_LIQUIBASE_PASSWORD`: Пароль для Liquibase (например, `password`)
 - `TELEGRAM_BOT_USERNAME`: Имя бота (например, `RecommendationTeam3Bot`)
 - `TELEGRAM_BOT_TOKEN`: Токен бота (например, `8039753322:AAFFl6Xhppq0s5M4ccVQ5HQWqH0uj9vegEw`)
 
 Пример команды с переменными:
 
-SPRING_POSTGRES_DATASOURCE_URL=jdbc:postgresql://localhost:5432/rules_db 
-
-SPRING_POSTGRES_DATASOURCE_USERNAME=username 
-
-SPRING_POSTGRES_DATASOURCE_PASSWORD=password 
-
-TELEGRAM_BOT_USERNAME=RecommendationTeam3Bot 
-
-TELEGRAM_BOT_TOKEN=8039753322:AAFFl6Xhppq0s5M4ccVQ5HQWqH0uj9vegEw 
-
+```bash
+SPRING_SECOND_DATASOURCE_URL=jdbc:postgresql://localhost:5432/rules_db \
+SPRING_SECOND_DATASOURCE_USERNAME=username \
+SPRING_SECOND_DATASOURCE_PASSWORD=password \
+SPRING_LIQUIBASE_URL=jdbc:postgresql://localhost:5432/rules_db \
+SPRING_LIQUIBASE_USER=username \
+SPRING_LIQUIBASE_PASSWORD=password \
+TELEGRAM_BOT_USERNAME=RecommendationTeam3Bot \
+TELEGRAM_BOT_TOKEN=8039753322:AAFFl6Xhppq0s5M4ccVQ5HQWqH0uj9vegEw \
 java -jar target/recommendation-system-1.0.0.jar

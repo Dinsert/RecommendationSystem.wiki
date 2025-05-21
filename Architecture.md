@@ -1,3 +1,5 @@
+# Архитектура
+
 ## Диаграмма компонентов
 ![components_diagram](https://github.com/user-attachments/assets/0246d3bc-492b-4d04-8ce7-2f7a05ba819f)
 

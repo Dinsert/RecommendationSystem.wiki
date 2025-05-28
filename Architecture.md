@@ -19,7 +19,7 @@
 - После применения статических и динамических правил формируется список рекомендаций, который возвращается пользователю.
 
 ## Диаграмма компонентов
-![components_diagram](https://github.com/user-attachments/assets/0ebec4b5-c8d0-4489-a675-1c2e86136d5f)
+![components_diagram](https://github.com/user-attachments/assets/b13f04e9-19f3-42c9-be80-b4939451b035)
 
 ## Диаграмма деятельности
 ![activity_diagram](https://github.com/user-attachments/assets/1777c64b-e428-4efa-9532-6a29cd402972)

@@ -5,7 +5,6 @@
 ### Компоненты
 - **RecommendationBot**: Обрабатывает команды Telegram и отправляет рекомендации.
 - **RecommendationService**: Логика формирования рекомендаций, включая статические и динамические правила.
-- **DynamicRuleSet**: Проверяет выполнение динамических правил для пользователя.
 - **RecommendationsRepository**: Интерфейс для работы с базами данных (PostgreSQL и H2).
 - **RecommendationController**: Обрабатывает REST-запросы для получения рекомендаций.
 - **DynamicRuleController**: Управление динамическими правилами через REST API.
@@ -15,7 +14,7 @@
 ### Взаимодействия
 - Бот получает команду `/recommend` и передаёт её в `RecommendationService`.
 - `RecommendationService` запрашивает данные пользователя и транзакции через `RecommendationsRepository`.
-- `DynamicRuleSet` загружает динамические правила из PostgreSQL и проверяет их выполнение.
+- `DynamicRuleService` загружает динамические правила из PostgreSQL и проверяет их выполнение.
 - Статистика срабатываний правил обновляется через `RuleStatsController`.
 - После применения статических и динамических правил формируется список рекомендаций, который возвращается пользователю.
 
@@ -32,7 +31,7 @@
 
 1. RecommendationService получает идентификатор пользователя.
 2. Динамические правила загружаются из PostgreSQL через DynamicRuleRepository.
-3. Для каждого правила вызывается DynamicRuleSet.checkRuleForUser, который проверяет выполнение всех условий.
+3. Для каждого правила вызывается DynamicRuleService.checkRuleForUser, который проверяет выполнение всех условий.
 4. Статистика срабатываний правил обновляется через RuleStatsController.
 5. Параллельно проверяются статические правила через реализации RecommendationRuleSet (Invest500RuleImpl, TopSavingRuleImpl, UsualCreditRuleImpl).
 6. Все подходящие рекомендации собираются в список и возвращаются в формате RecommendationResponse.
